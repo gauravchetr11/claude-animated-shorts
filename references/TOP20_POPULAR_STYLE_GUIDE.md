@@ -267,5 +267,119 @@ What the counts mean in practice:
 - **Exact lens, render engine, shader and post settings**: only inferred from the picture.
 - **Fine texture at full quality for all 20**: 1080p zoom was done on 4 shorts; the other 16 were checked at contact-sheet
   and 240p frame level.
-- **Sound** (music, SFX, voice): not studied in this pass; the player was muted. `STYLE_BIBLE.md` has audio notes.
-- **Transcripts**: YouTube blocks caption downloads from scripts.
+- **Sound** (music, SFX, voice): not studied in this pass; the player was muted. Covered later in **section 14**.
+- **Transcripts**: YouTube blocks caption downloads from scripts. The opening words were later read off the burned-in
+  captions instead (section 14b).
+
+## 14. Sound and the hook (separate pass, same day)
+
+### How this was done
+- **Audio**: each short played once at 1x in the same browser tab, with the sound routed into an in-page analyser and
+  then into a silent output (nothing recorded, nothing saved, nothing audible). The analyser split the signal into
+  four bands (bass under 150 Hz, voice band 300-3,400 Hz, hiss band over 5 kHz, full signal) and logged their level
+  every ~46 ms. All numbers below are from those levels.
+- **Hook words**: read from the burned-in one-word captions, frame by frame every 0.2 s over the first 6 s of all 20
+  shorts, with full frames at 0, 1, 2 and 3 s for the visuals. Auto-captions could not be downloaded, so the wording is
+  what the captions show (a word may differ from what is spoken if the caption does).
+- I **heard nothing**: the pass is level measurements plus captions. Anything about how the voice or music *sounds* is
+  marked *(inferred)* or listed in 14e as not measured.
+
+### 14a. Sound, measured on all 20 (min / median / max)
+| What | Min | Median | Max | What it means |
+|---|---|---|---|---|
+| Average level (unweighted RMS) | -17.2 dBFS | **-16.8 dBFS** | -16.3 dBFS | Every short is mastered to the same level, within 1 dB |
+| Loud-to-quiet spread (95th minus 10th percentile, 0.4 s windows) | 5.3 dB | **5.9 dB** | 6.9 dB | Very heavily compressed: no quiet moments at all |
+| First sound after frame 0 | 0.008 s | **0.03 s** | 0.10 s | Sound starts on frame 1 |
+| Voice starts | 0.008 s | **0.04 s** | 0.14 s | Narrator speaks from the first frame, no intro sting |
+| Level of the first 3 s vs whole short | -17.8 dBFS | **-16.4 dBFS** | -14.9 dBFS | The opening is as loud as, or louder than, the rest; no fade-in |
+| Pauses longer than ~0.25 s | 0 | **0-1** | 4 | Ten shorts have none at all |
+| Total pause time | 0 s | **0.05 s** | 1.5 s | Essentially a non-stop voice |
+| Syllable rate (voice-band peaks) | 4.4/s | **4.6/s** | 5.0/s | Fast; about 3.6-3.9 words/s *(inferred from ~1.25 syllables/word)*, matching `STYLE_BIBLE.md` |
+| Bass band vs voice band | -6.3 dB | **-4.7 dB** | -0.8 dB | A strong, continuous low-end bed (music and/or rumble) sits under the voice all the time |
+| Hiss band vs voice band | -17.8 dB | **-16.5 dB** | -14.9 dB | Bright but not harsh; little high-frequency SFX energy compared with voice |
+| Bed level in the rare gaps | -39 dBFS | **-34 dBFS** | -32 dBFS | When the voice stops, the bed is ~18 dB below it: voice clearly on top |
+| Last ~0.3 s level | -41 dBFS | **-30 dBFS** | -18 dBFS | Most shorts drop out hard at the end (a cut, not a long fade); the louder ones loop straight back |
+| Bass hits (sudden low-band jumps not from speech) | 41/min | **63/min** | 83/min | About one low hit per second |
+| Bright hits (sudden high-band jumps not from speech) | 70/min | **80/min** | 92/min | Plus more than one bright hit per second |
+
+**In the first 5 seconds** (measured): 15 of 20 shorts have a bass hit before 1.0 s (median first at 0.84 s) and 17 of
+20 have a bright hit before 1.0 s (median 0.66 s). The median first 5 s has 5 bass hits and 6 bright hits, i.e. some
+accent lands under nearly every visual cut in the hook.
+
+*(inferred)*: an unweighted RMS of -16.8 dBFS with this little spread fits the -14 LUFS reading in `STYLE_BIBLE.md`.
+The one-per-second bass hits look like a music beat (about 60-80 BPM, or every other beat of a faster track) with SFX
+impacts on top; the bright hits look like whooshes, sparkles and clicks timed to cuts and on-screen actions (13a has
+~13 hard cuts and ~27 whip moves per minute). I could not separate music beats from SFX with levels alone.
+
+### 14b. The hooks, word for word (observed, captions read frame by frame)
+| # | Short | Opening words (first ~5 s) | First image | Hook type |
+|---|---|---|---|---|
+| 1 | Ancient Jar | "He put a bronze ball in a dragon's mouth and told the emperor, if this ever falls out, run." | Character close-up in a throne room; cut to the gold dragon at 1 s | Odd act + warning |
+| 2 | Railroads | "He sawed gaps into a railroad every 39 feet. See, two companies are racing to build..." | Character sawing a rail with a train light behind him | Odd act + number |
+| 3 | Job in Japan | "It's impossible to get fired in Japan, but companies found something way worse. Imagine your boss..." | Giant red FIRE button, slammed at 1.2 s | Claim + twist + "imagine" |
+| 4 | Storm Oil | "He poured cooking oil into the sea with a pirate ship so close behind them, he could hear the pirates laughing." | Chef pouring a pot over the rail | Odd act + danger |
+| 5 | Brain Idea Zone | "If you fall asleep holding two steel balls, you might wake up a genius." | Face close-up, eyes shut, under one bulb | "If you" + reward |
+| 6 | Japan gambling | "Gambling is illegal in Japan. Yet there's a gambling hall on almost every street." | Neon prize booth at night | Contradiction |
+| 7 | Scratchcards | "Look at these two scratchcards. One's a winner and one's garbage. Yet there's a way to tell without scratching either." | Character holding the cards up to us | Direct command + secret |
+| 8 | Grave Bell | "They buried a man alive with a bell tied to his finger. See, people were so scared of waking up in a coffin..." | Two men at a grave at dusk; top-down into the coffin at 0.6 s | Shock act |
+| 9 | Roller Coasters | "He bent the roller coaster's loop out of shape. You see, it's the first ride ever to go upside down." | Worker swinging a hammer at the track | Odd act |
+| 10 | Crash Instinct | "If you plant a tree beside an empty road, cars will steer right into it. See, the road runs dead straight..." | Character digging; car hits the tree at 3.4 s | "If you" + payoff in 3.5 s |
+| 11 | Pink Cell | "They painted the jail cell pink, and not just any pink." | Guard rolling pink paint onto a grey-blue cell wall | Odd act + "not just any" |
+| 12 | Cashier Lottery | "He scanned a customer's lottery ticket, saw it had won a million dollars, and said, 'Sorry, man. Not a winner.'" | Cashier at the till; screen shows $1,000,000 at 2.8 s | Betrayal in dialogue |
+| 13 | Furniture Burglar | "A man snuck into a family's house every night and moved every single thing one inch to the left." | Masked figure in a moonlit garden | Creepy-odd act |
+| 14 | One Cart | "He drilled 82 holes into the wood because down hill, an army is marching straight for his fort." | Soldier drilling a cart; army reveal at 2.6 s | Odd act + number + threat |
+| 15 | Pirate Cannonballs | "If your ship got hit by a cannonball, you'd actually be one of the lucky ones." | Officer beside a cannon; it fires at 1 s | "If you" + reversal |
+| 16 | Second Draw | "The fastest gun in the West had one rule. Never draw first. Imagine standing in the street at noon..." | Gunslinger low angle; bullet-time bullet 1.4-2.4 s | Rule + paradox |
+| 17 | Random Numbers | "If you ever fake a number, there's a way to tell a human made it up. A man stole two million dollars..." | Handwritten cheque "87,439" and a pen | "If you" + secret |
+| 18 | Spear vs Shield | "A blacksmith sold a spear that could pierce anything to one king, and a shield that nothing could pierce to his worst enemy." | Blacksmith between two kings, anvil centre | Paradox |
+| 19 | Mine Salting | "He loaded a shotgun with gold and fired it into the walls of the mine. His buddy just watches the gold vanish into the rock." | Prospector under one lamp | Odd act |
+| 20 | Teleportation | "When humans invent teleportation, billions of people will die and nobody will even notice." | Man walking to a glass booth; red counter 1,204,557,891 at 2 s | Shock claim + counter |
+
+### 14c. How the hook grabs attention (observed patterns, counts from 14b)
+1. **No intro, sound and voice on frame 1** (measured, all 20). The first word lands within 0.14 s, at full loudness.
+2. **The first sentence is the whole hook.** It ends between ~2.5 s and ~5 s and states something that sounds wrong,
+   dangerous or impossible. 11/20 open with "He/They/A man **did a strange thing**" (sawed a railroad, buried a man
+   with a bell, poured oil into the sea). 4/20 open with **"If you..."** (you, the viewer, are in it). 4/20 open with a
+   flat **claim or contradiction** ("Gambling is illegal in Japan. Yet...", "It's impossible to get fired in Japan"),
+   and 1/20 with a **direct command** ("Look at these two scratchcards").
+3. **A pivot word right after the hook**: "See," / "You see," / "Yet" / "but" / "because" / "Imagine" arrives at 2-5 s in
+   11 of 20. It promises the explanation and buys the next 10 seconds. "Imagine" (3, 16, 20) puts the viewer in the scene.
+4. **Concrete specifics**: an exact number in the first sentence of 8/20 (39 feet, 82 holes, one inch, a million
+   dollars, two steel balls, one rule) and one exact, nameable object in nearly all (bronze ball, bell, pink paint,
+   cooking oil). On-screen numbers back it up (87,439 on a cheque, $1,000,000 on a till, a 1,204,557,891 counter).
+5. **The picture shows the strange act at the same moment the words say it**: frame 1 is the character *mid-action*
+   (sawing, pouring, painting, drilling, digging) in 10/20, and the rest open on a character or the key object; none
+   opens on a title card or logo. The key object gets
+   a close-up within ~1-2 s (dragon at 1 s, ticket at 1.4 s, oil splash at 1.6 s, drill bit at 1.2 s).
+6. **A payoff image inside 4 s**: car hits the tree (3.4 s), cannon fires (1 s), button slammed (1.2 s), bullet-time
+   bullet (1.4 s), army revealed (2.6 s), death counter (2 s). Something *happens*, not just a description.
+7. **Fast cutting in the hook**: a new shot about every 1.0-1.5 s in the first 6 s (counted on the grids), faster than
+   the ~4-5 s average of the whole short in 13a. Each cut has a sound accent (14a: ~1 bass and ~1 bright hit per second).
+8. **One word on screen at a time**, swapping on each spoken word, centred just below the middle, so the eye is held
+   at frame centre where the action is.
+9. **A clean, hard end**: the level drops 10-25 dB in the last ~0.3 s in most shorts, so the loop restarts straight into
+   the loud first word *(inferred: this helps replays, which count as views)*.
+
+### 14d. Sound and hook checklist for our shorts
+- [ ] Voice on frame 1, no music intro; master around -14 LUFS with very little range (aim for ~6 dB short-term spread).
+- [ ] Narration about 3.7 words/s with no pauses over ~0.3 s (at most one or two in the whole short).
+- [ ] Our own music bed with a steady low end only ~5 dB under the voice; voice always on top.
+- [ ] An accent (our own whoosh, impact, sparkle or click) on every cut and every on-screen action, about one per second.
+- [ ] First sentence = the hook: a strange act, "If you...", or a contradiction, with one exact number or object; ends by ~4 s.
+- [ ] Pivot word ("See," "Yet," "Imagine") right after the hook.
+- [ ] Frame 1 shows the character already doing the strange thing; close-up of the key object by ~1.5 s; something
+      visibly happens by ~4 s.
+- [ ] Cut about every 1-1.5 s in the first 6 s.
+- [ ] End hard (no fade) so the loop goes straight back into the first word.
+- Use only our own scripts, voice, music and SFX. None of these hooks or stories is to be reused.
+
+### 14e. What I could not hear or measure
+- **What the voice actually sounds like** (pitch, accent, warmth, gender, mic processing, reverb): no listening, only levels.
+  `STYLE_BIBLE.md` describes one male narrator.
+- **True LUFS**: the meter was unweighted RMS, not K-weighted loudness. The -14 LUFS figure is from `STYLE_BIBLE.md`.
+- **Music vs SFX**: the "hits" are level jumps; whether each is a beat, a whoosh or an impact can't be told apart.
+  Tempo, key, genre and the tracks used were not identified.
+- **Stereo width and panning**: the analyser mixed to one channel.
+- **Exact spoken words**: read from captions, not from audio; the 0.2 s grid can miss a very short word.
+- **Hook retention**: YouTube does not publish per-second viewer retention for other people's videos, so which hook
+  type keeps the most viewers is not measured; the 20 are all hits, so this shows what hits share, not what fails.
